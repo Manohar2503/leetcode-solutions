@@ -1,26 +1,35 @@
 class Solution {
     public boolean validPath(int n, int[][] edges, int source, int destination) {
-        List<Integer>[] adj = new ArrayList[n];
-        for(int i=0;i<n;i++) adj[i] = new ArrayList<>();
-        
-        for(int[] edge: edges){
-            adj[edge[0]].add(edge[1]);
-            adj[edge[1]].add(edge[0]);
+
+        List<Integer>[] adjList = new ArrayList[n];
+
+        for(int i = 0; i < n; i++){
+            adjList[i] = new ArrayList<>();
         }
 
-        Queue<Integer> qu = new LinkedList<>();
-        Set<Integer> set = new HashSet<>();
-        set.add(source);
+        for(int[] edge : edges){
+            int u = edge[0];
+            int v = edge[1];
 
-        qu.offer(source);
-        while(!qu.isEmpty()){
-            int u = qu.poll();
-            if(u == destination) return true;
-            for(int v: adj[u]){
-                if(!set.contains(v)){
-                    qu.offer(v);
-                    set.add(v);
-                }
+            adjList[u].add(v);
+            adjList[v].add(u);
+        }
+
+        return dfs(source, destination, adjList, new HashSet<>());
+    }
+
+    static boolean dfs(int src, int des,
+                       List<Integer>[] adjList, Set<Integer> set){
+
+        if(src == des) return true;
+
+        if(set.contains(src)) return false;
+
+        set.add(src);
+
+        for(int node : adjList[src]){
+            if(dfs(node, des, adjList, set)){
+                return true;
             }
         }
 
