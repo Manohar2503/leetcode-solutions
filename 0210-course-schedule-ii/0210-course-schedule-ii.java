@@ -1,36 +1,34 @@
 class Solution {
     public int[] findOrder(int numCourses, int[][] prerequisites) {
-        List<List<Integer>> adj = new ArrayList<>();
-        int[] result = new int[numCourses];
+        List<Integer>[] adjList = new ArrayList[numCourses];
+
         for(int i=0;i<numCourses;i++){
-            adj.add(new ArrayList<>());
+            adjList[i] = new ArrayList<>();
         }
-
-        for(int[] arr: prerequisites){
-            adj.get(arr[1]).add(arr[0]);
-        }
-
         int[] inorder = new int[numCourses];
-        for(List<Integer> li: adj){
-            for(int val: li){
-                inorder[val]++;
-            }
+
+        for(int[] preq : prerequisites){
+            adjList[preq[1]].add(preq[0]);
+            inorder[preq[0]]++;
         }
 
-        Queue<Integer> q = new LinkedList<>();
+        Queue<Integer> qu = new LinkedList<>();
         for(int i=0;i<numCourses;i++){
-            if(inorder[i]==0) q.offer(i);
+            if(inorder[i] == 0) qu.offer(i);
         }
-        int index=0;
-        while(!q.isEmpty()){
-            int node = q.poll();
-            result[index++]=node;
-            for(int val: adj.get(node)){
-                inorder[val]--;
-                if(inorder[val]==0) q.offer(val);
+
+        int[] result = new int[numCourses];
+        int index =0;
+        while(!qu.isEmpty()){
+            int current = qu.poll();
+            result[index++] = current;
+
+            for(int num: adjList[current]){
+                inorder[num]--;
+                if(inorder[num] == 0) qu.offer(num);
             }
         }
-        if(index!=numCourses) return new int[]{};
-        return result; 
+        if(index < numCourses) return new int[]{};
+        return result;
     }
 }
