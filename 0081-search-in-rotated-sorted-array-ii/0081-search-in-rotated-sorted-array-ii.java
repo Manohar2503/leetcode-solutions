@@ -1,35 +1,34 @@
 class Solution {
     public boolean search(int[] nums, int target) {
-        int left =0; 
-        int val=-1;
-        int right =nums.length-1;
-        while(left<= right){
-            int mid = left + (right- left)/2;
-            if(nums[mid]==target){
-                return true;
-            }
-             if (nums[left] == nums[mid] && nums[mid] == nums[right]){
-                left = left+1;
-                right = right-1;
-                // continue;
-            }
-            else if(nums[left] <= nums[mid]){
+        int n = nums.length;
+        int left =0;
+        int right = n-1;
+
+        while(left <= right){
+            int mid = left + (right - left)/2;
+
+            if(nums[mid] == target) return true;
+            if(nums[left] <= nums[mid]){
                 if(nums[left] <= target && target <= nums[mid]){
-                    right = mid-1;
+                    right--;
                 }
-                else{
-                    left= mid+1;
-                }
+                else left++;
             }
             else{
-                if(nums[mid] <=target && target <= nums[right]){
-                   left= mid+1;
+                if(nums[mid] <= target && target <= nums[right]){
+                    left++;
                 }
-                else{
-                    right = mid-1;
-                }
+                else right--;
             }
         }
+
         return false;
     }
 }
+/* 
+
+        0 1 2 3 4
+        1 0 1 1 1
+
+        L       R
+*/
