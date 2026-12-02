@@ -14,22 +14,38 @@
  * }
  */
 class Solution {
-    static int height;
-    public List<Integer> rightSideView(TreeNode root) {
-        List<Integer> list = new ArrayList<>();
-        if(root ==  null) return list;
-        height = 0;
-        dfs(root,1,list);
-        return list;
+    
+    static class Node{
+        TreeNode node;
+        int level;
+
+        Node(TreeNode node, int level){
+            this.node = node;
+            this.level = level;
+        }
     }
 
-    static void dfs(TreeNode root, int h, List<Integer> list){
-        if(root == null) return;
-        if(height <h) {
-            height = h;
-            list.add(root.val);
+    public List<Integer> rightSideView(TreeNode root) {
+        int level = 0;
+        Deque<Node> dq = new ArrayDeque<>();
+        dq.offer(new Node(root, 1));
+        List<Integer> result = new ArrayList<>();
+        if(root == null) return result;
+        
+        while(!dq.isEmpty()){
+            Node current = dq.pollFirst();
+            TreeNode currentNode = current.node;
+            int currentlevel = current.level;
+
+            if(currentlevel > level){
+                level = currentlevel;
+                result.add(currentNode.val);
+            }
+
+            if(currentNode.right!=null) dq.offerLast(new Node(currentNode.right, currentlevel+1));
+            if(currentNode.left!=null) dq.offerLast(new Node(currentNode.left, currentlevel+1));
         }
-        dfs(root.right, h+1, list);
-        dfs(root.left,h+1, list);
+
+        return result;
     }
 }
