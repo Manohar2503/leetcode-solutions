@@ -1,21 +1,13 @@
 class Solution {
     public int maxSubArray(int[] nums) {
-        int max_Sum = Integer.MIN_VALUE;
-        int curr =0;
-        for(int val: nums){
-            curr = Math.max(curr + val, val);
-            max_Sum = Math.max(max_Sum, curr);
-        }
+        int n = nums.length;
 
-        return max_Sum;
+        int current =0;
+        int max = Integer.MIN_VALUE;
+        for(int i=0;i<n;i++){
+            current = Math.max(current+nums[i], nums[i]);
+            max = Math.max(max, current);
+        }
+        return max;
     }
 }
-/*
-                 i
-    -2,1,-3,4,-1,2,1,-5,4
-
-    current = -1
-    max = -1
-    result = 4
-
-*/
