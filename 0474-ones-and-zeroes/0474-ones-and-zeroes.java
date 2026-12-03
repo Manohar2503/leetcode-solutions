@@ -1,26 +1,31 @@
 class Solution {
     public int findMaxForm(String[] strs, int m, int n) {
-        int[][] dp = new int[m + 1][n + 1];
+        Integer[][][] dp = new Integer[strs.length][m+1][n+1];
+        max_subsets(0, strs.length, strs, m , n, dp);
+        return dp[0][m][n];
+    }
 
-        for (String str : strs) {
-            int zeros = 0;
-            int ones = 0;
+    static int max_subsets(int index, int N, String[] strs, int m, int n, Integer[][][] dp){
+        
+        if(index == N) return 0;
+        if(dp[index][m][n]!=null) return dp[index][m][n];
 
-            for (char c : str.toCharArray()) {
-                if (c == '0') {
-                    zeros++;
-                } else {
-                    ones++;
-                }
-            }
+        String str = strs[index];
+        int zeros = 0;
+        int ones =0;
 
-            for (int i = m; i >= zeros; i--) {
-                for (int j = n; j >= ones; j--) {
-                    dp[i][j] = Math.max(dp[i][j], dp[i - zeros][j - ones] + 1);
-                }
-            }
+        for(char ch: str.toCharArray()){
+            if(ch == '0') zeros++;
+            else ones++;
         }
 
-        return dp[m][n];
+        int take = 0;
+        if(m-zeros >=0 && n-ones >=0){
+            take = 1 + max_subsets(index+1, N, strs, m-zeros, n-ones, dp);
+        }
+        int nottake = max_subsets(index+1, N, strs, m, n, dp);
+
+        dp[index][m][n] = Math.max(take, nottake);
+        return dp[index][m][n];
     }
 }
