@@ -1,23 +1,26 @@
 class Solution {
     public int climbStairs(int n) {
-        if(n <= 2) return n;
-        int second = 1;
-        int first = 2;
-        for(int i=3;i<=n;i++){
-            int current = first + second;
-            second = first;
-            first = current;
+        if(n == 0 || n == 1) return n;
+        int oneStep = 1;
+        int twoSteps = 1;
+
+        for(int i=2;i<=n;i++){
+            int current = oneStep + twoSteps;
+            twoSteps = oneStep;
+            oneStep = current;
         }
-        return first;
+
+        return oneStep;
     }
 }
-/**
+/* 
 
-    n = 1  ans = 1, [1]
-    n = 2  ans = 2, [(1,1),(2)]
-    n = 3  ans = 3, [(1,1,1),(1,2),(2,1)]
-    n = 4  ans =  , 
+        n = 5
 
+        n = 0  ans = > 0
+        n = 1  ans = > 1
 
-
- */
+        n = 2  ans = > [1 + 1, 2] => 2
+        n = 3  ans = > [1+1+1, 1+2, 2+1] => 3
+               ans = > from [2, 1] -> 2 + 1 = 3 
+*/
