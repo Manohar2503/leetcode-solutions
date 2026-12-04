@@ -350,6 +350,7 @@ If you find this repository useful:
 | [1723-find-minimum-time-to-finish-all-jobs](https://github.com/Manohar2503/leetcode-solutions/tree/master/1723-find-minimum-time-to-finish-all-jobs) |
 | [1751-maximum-number-of-events-that-can-be-attended-ii](https://github.com/Manohar2503/leetcode-solutions/tree/master/1751-maximum-number-of-events-that-can-be-attended-ii) |
 | [1760-minimum-limit-of-balls-in-a-bag](https://github.com/Manohar2503/leetcode-solutions/tree/master/1760-minimum-limit-of-balls-in-a-bag) |
+| [1863-sum-of-all-subset-xor-totals](https://github.com/Manohar2503/leetcode-solutions/tree/master/1863-sum-of-all-subset-xor-totals) |
 | [1901-find-a-peak-element-ii](https://github.com/Manohar2503/leetcode-solutions/tree/master/1901-find-a-peak-element-ii) |
 | [1911-maximum-alternating-subsequence-sum](https://github.com/Manohar2503/leetcode-solutions/tree/master/1911-maximum-alternating-subsequence-sum) |
 | [1929-concatenation-of-array](https://github.com/Manohar2503/leetcode-solutions/tree/master/1929-concatenation-of-array) |
@@ -792,6 +793,7 @@ If you find this repository useful:
 | [0773-sliding-puzzle](https://github.com/Manohar2503/leetcode-solutions/tree/master/0773-sliding-puzzle) |
 | [0797-all-paths-from-source-to-target](https://github.com/Manohar2503/leetcode-solutions/tree/master/0797-all-paths-from-source-to-target) |
 | [1723-find-minimum-time-to-finish-all-jobs](https://github.com/Manohar2503/leetcode-solutions/tree/master/1723-find-minimum-time-to-finish-all-jobs) |
+| [1863-sum-of-all-subset-xor-totals](https://github.com/Manohar2503/leetcode-solutions/tree/master/1863-sum-of-all-subset-xor-totals) |
 ## String
 |  |
 | ------- |
@@ -1245,6 +1247,7 @@ If you find this repository useful:
 | [1510-stone-game-iv](https://github.com/Manohar2503/leetcode-solutions/tree/master/1510-stone-game-iv) |
 | [1563-stone-game-v](https://github.com/Manohar2503/leetcode-solutions/tree/master/1563-stone-game-v) |
 | [1690-stone-game-vii](https://github.com/Manohar2503/leetcode-solutions/tree/master/1690-stone-game-vii) |
+| [1863-sum-of-all-subset-xor-totals](https://github.com/Manohar2503/leetcode-solutions/tree/master/1863-sum-of-all-subset-xor-totals) |
 | [2101-detonate-the-maximum-bombs](https://github.com/Manohar2503/leetcode-solutions/tree/master/2101-detonate-the-maximum-bombs) |
 | [2409-count-days-spent-together](https://github.com/Manohar2503/leetcode-solutions/tree/master/2409-count-days-spent-together) |
 ## Randomized
@@ -1458,6 +1461,7 @@ If you find this repository useful:
 |  |
 | ------- |
 | [0204-count-primes](https://github.com/Manohar2503/leetcode-solutions/tree/master/0204-count-primes) |
+| [1863-sum-of-all-subset-xor-totals](https://github.com/Manohar2503/leetcode-solutions/tree/master/1863-sum-of-all-subset-xor-totals) |
 | [3499-maximize-active-section-with-trade-i](https://github.com/Manohar2503/leetcode-solutions/tree/master/3499-maximize-active-section-with-trade-i) |
 ## Memoization
 |  |
@@ -1566,6 +1570,7 @@ If you find this repository useful:
 | [0943-find-the-shortest-superstring](https://github.com/Manohar2503/leetcode-solutions/tree/master/0943-find-the-shortest-superstring) |
 | [1707-maximum-xor-with-an-element-from-array](https://github.com/Manohar2503/leetcode-solutions/tree/master/1707-maximum-xor-with-an-element-from-array) |
 | [1723-find-minimum-time-to-finish-all-jobs](https://github.com/Manohar2503/leetcode-solutions/tree/master/1723-find-minimum-time-to-finish-all-jobs) |
+| [1863-sum-of-all-subset-xor-totals](https://github.com/Manohar2503/leetcode-solutions/tree/master/1863-sum-of-all-subset-xor-totals) |
 | [3644-maximum-k-to-sort-a-permutation](https://github.com/Manohar2503/leetcode-solutions/tree/master/3644-maximum-k-to-sort-a-permutation) |
 ## Boyer–Moore Majority Vote Algorithm
 |  |
@@ -1778,6 +1783,7 @@ If you find this repository useful:
 |  |
 | ------- |
 | [0062-unique-paths](https://github.com/Manohar2503/leetcode-solutions/tree/master/0062-unique-paths) |
+| [1863-sum-of-all-subset-xor-totals](https://github.com/Manohar2503/leetcode-solutions/tree/master/1863-sum-of-all-subset-xor-totals) |
 ## Knapsack Problem
 |  |
 | ------- |
