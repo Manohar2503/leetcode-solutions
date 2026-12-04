@@ -1,11 +1,11 @@
 class Solution {
     public int hammingDistance(int x, int y) {
         int count =0;
-        for(int i=31;i>=0;i--){
-            int bit1 = (x >> i) & 1;
-            int bit2 = (y >> i) & 1;
+        int xor = x ^ y;
 
-            if(bit1 != bit2) count++;
+        while(xor > 0){
+            count++;
+            xor = xor & (xor-1); 
         }
         return count;
     }
