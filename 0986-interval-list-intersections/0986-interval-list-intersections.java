@@ -1,7 +1,7 @@
 class Solution {
     public int[][] intervalIntersection(int[][] firstList, int[][] secondList) {
-        // if(firstList.length < secondList.length)
-        //     return intervalIntersection(secondList, firstList);
+        if(firstList.length < secondList.length)
+            return intervalIntersection(secondList, firstList);
         
         List<int[]> resList = new ArrayList<>();
         int i = 0, j = 0;
