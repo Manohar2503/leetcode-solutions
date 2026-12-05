@@ -1,40 +1,25 @@
 class Solution {
     public int[][] intervalIntersection(int[][] firstList, int[][] secondList) {
-        List<int[]> result = new ArrayList<>();
-        Arrays.sort(firstList, (a, b) -> a[0] - b[0]);
-        Arrays.sort(secondList, (a, b) -> a[0] - b[0]);
-
-        int n = firstList.length;
-        int m = secondList.length;
-
-        int i=0;
-        int j=0;
-
-        while(i < n && j < m){
-            int[] first = firstList[i];
-            int[] second = secondList[j];
-
-            if(first[0] <= second[1] && second[0] <= first[1]){
-                int p1 = Math.max(first[0], second[0]);
-                int p2 = Math.min(first[1], second[1]);
-
-                result.add(new int[]{p1, p2});
+        // if(firstList.length < secondList.length)
+        //     return intervalIntersection(secondList, firstList);
+        
+        List<int[]> resList = new ArrayList<>();
+        int i = 0, j = 0;
+        int m = firstList.length, n = secondList.length;
+        
+        while (i < m && j < n) {
+            int start = Math.max(firstList[i][0], secondList[j][0]);
+            int end = Math.min(firstList[i][1], secondList[j][1]);
+            
+            if (start <= end) {
+                resList.add(new int[] {start, end});
             }
-
-            if(first[1] < second[1]) i++;
-            else j++;
-
+            if (firstList[i][1] > secondList[j][1]) {
+                j++;
+            } else
+                i++;
         }
 
-        return result.toArray(new int[0][]);
+        return resList.toArray(new int[resList.size()][]);
     }
 }
-
-/*  
-                             i 
-        [0, 2], [5, 10], [13, 23], [24, 25]
-                   j
-        [1, 5], [8, 12], [15, 24], [25, 26]
-
-
-*/
