@@ -1,71 +1,76 @@
 class LRUCache {
     static class Node{
-        int key, val;
+        int key;
+        int val;
         Node prev, next;
+
         Node(int key, int val){
             this.key = key;
             this.val = val;
         }
     }
 
-    private int capacity;
-    private Node head , tail;
+    Node head;
+    Node tail;
+    int capacity;
     Map<Integer, Node> map;
 
     public LRUCache(int capacity) {
-        map = new HashMap<>();
         this.capacity = capacity;
         head = new Node(-1,-1);
         tail = new Node(-1,-1);
         head.next = tail;
-        tail.prev = head;    
+        tail.prev = head;
+        map = new HashMap<>();
     }
     
     public int get(int key) {
         if(!map.containsKey(key)) return -1;
+        // if it contains i need to remove it from it's pos and place it in front
         Node node = map.get(key);
         remove(node);
-        addFirst(node);
+        replaceFront(node);
         return node.val;
     }
     
     public void put(int key, int value) {
         if(map.containsKey(key)){
-            Node node = map.get(key);
-            node.val = value;
-            remove(node);
-            addFirst(node);
+            Node currentNode = map.get(key);
+            currentNode.val = value;
+            remove(currentNode);
+            replaceFront(currentNode);
         }
         else{
-            if(capacity==0){
-                Node removedNode = removeLast();
-                map.remove(removedNode.key);
+            if(capacity <=0){
+                removeLast();
                 capacity++;
             }
+
             Node newNode = new Node(key, value);
+            replaceFront(newNode);
             map.put(key, newNode);
-            addFirst(newNode);
             capacity--;
         }
     }
 
-    public Node removeLast(){
-        Node lastNode = tail.prev;
-        lastNode.prev.next = tail;
-        tail.prev = lastNode.prev;
-        return lastNode;       
+    private void remove(Node node){
+        node.prev.next = node.next;
+        node.next.prev = node.prev;
     }
-    public void addFirst(Node node){
+
+    private void replaceFront(Node node){
         Node nextNode = head.next;
         head.next = node;
-        node.next = nextNode;
         node.prev = head;
+        node.next = nextNode;
         nextNode.prev = node;
     }
 
-    public void remove(Node node){
-        node.prev.next = node.next;
-        node.next.prev = node.prev;
+    private void removeLast(){
+        Node prevNode = tail.prev;
+        prevNode.prev.next = tail;
+        tail.prev = prevNode.prev;
+        map.remove(prevNode.key);
     }
 }
 
