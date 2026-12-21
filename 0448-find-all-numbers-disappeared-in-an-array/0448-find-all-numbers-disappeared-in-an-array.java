@@ -1,18 +1,28 @@
 class Solution {
     public List<Integer> findDisappearedNumbers(int[] nums) {
-        List<Integer> ans = new ArrayList<>();
+        int n = nums.length;
+        int i=0;
 
-        for (int i = 0; i < nums.length; i++) {
-            int index = Math.abs(nums[i]) - 1;
-            nums[index] = -Math.abs(nums[index]);
-        }
-
-        for (int i = 0; i < nums.length; i++) {
-            if (nums[i] > 0) {
-                ans.add(i + 1);
+        while(i < n){
+            int index = nums[i] -1;
+            if(nums[i] <= 0 || nums[i] == i+1 || nums[index] == nums[i]) i++;
+            else{
+                int temp = nums[i];
+                nums[i] = nums[index];
+                nums[index] = temp;
             }
         }
 
-        return ans;
+        List<Integer> result = new ArrayList<>();
+        for(int j=0;j<n;j++){
+            if(nums[j] != j+1) result.add(j+1);
+        }
+
+        return result;
     }
 }
+/**
+            0 1 2 3 4 5 6 7
+            1 2 3 4 3 2 7 8
+
+ */
