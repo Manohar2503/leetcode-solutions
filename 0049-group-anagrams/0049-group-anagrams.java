@@ -4,15 +4,14 @@ class Solution {
         Map<String, List<String>> map = new HashMap<>();
 
         for(String str: strs){
-            char[] char_arr = str.toCharArray();
-            Arrays.sort(char_arr);
-            String new_str = new String(char_arr);
-
-            map.computeIfAbsent(new_str, k -> new ArrayList<>()).add(str);
+            char[] arr = str.toCharArray();
+            Arrays.sort(arr);
+            String newStr = new String(arr);
+            map.computeIfAbsent(newStr, k -> new ArrayList<>()).add(str);
         }
 
-        for(Map.Entry<String, List<String>> entry : map.entrySet()){
-            result.add(entry.getValue());
+        for(List<String> list: map.values()){
+            result.add(list);
         }
 
         return result;
