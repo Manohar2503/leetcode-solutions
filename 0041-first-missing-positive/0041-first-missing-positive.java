@@ -1,27 +1,25 @@
 class Solution {
     public int firstMissingPositive(int[] nums) {
         int n = nums.length;
-        int i=0;
-        while(i < n){
-            int pos = nums[i]-1;
-            
-            if(nums[i]<=0 || nums[i] > n || nums[i]==nums[pos]) i++;
+
+        int right = 0;
+        while(right < n){
+            int index = nums[right] - 1;
+            int element = nums[right];
+
+            if(element <= 0 || element > n || element == nums[index]) right++;
             else{
-                int temp = nums[i];
-                nums[i] = nums[pos];
-                nums[pos] = temp;
+                int temp = nums[index];
+                nums[index] = element;
+                nums[right] = temp;
             }
         }
 
-        for(int j=0;j<n;j++){
-            if(nums[j] != j+1) return j+1;
+
+        for(int i=0;i<n;i++){
+            if(nums[i] != i+1) return i+1;
         }
 
         return n+1;
     }
 }
-/**
-             0   1  2  3
-             1  -1  3  4
-
-*/
