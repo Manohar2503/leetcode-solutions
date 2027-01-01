@@ -4,19 +4,11 @@ class Solution {
         Map<Integer, Integer> map = new HashMap<>();
 
         for(int i=0;i<n;i++){
-            int x = nums[i];
-            if(map.containsKey(target - x)) return new int[]{map.get(target - x), i};
-            else map.put(x, i);
+            int value = target - nums[i];
+            if(map.containsKey(value)) return new int[]{map.get(value), i};
+            map.put(nums[i], i);
         }
 
-        return new int[]{-1,-1};
+        return new int[]{-1, -1};
     }
 }
-
-/* 
-
-        x + y = z
-        
-        formula = y = z - x;
-
-*/
