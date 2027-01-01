@@ -1,17 +1,32 @@
 class Solution {
     public int removeDuplicates(int[] nums) {
-        int k=1;
-        int count=1;
-        for(int i=1;i<nums.length;i++){
-            if(nums[i]==nums[i-1] && count<2){
-                nums[k++]=nums[i];
+        int length = nums.length;
+        int left =0;
+        int right = 1;
+        int count = 1;
+
+        while(right < length){
+            if(nums[left] == nums[right] && count < 2){
+                left++;
+                nums[left] = nums[right];
                 count++;
             }
-            else if(nums[i]!=nums[i-1]){
+            else if(nums[left] != nums[right]){
+                left++;
+                nums[left] = nums[right];
                 count=1;
-                nums[k++]=nums[i];
             }
+            right++;
         }
-        return k;
+        return left+1;
     }
 }
+
+/** 
+    count = 0
+              L
+        0 1 2 3 4 5 6 7 8
+        0 0 1 1 1 1 2 3 3
+                  R
+
+ */
