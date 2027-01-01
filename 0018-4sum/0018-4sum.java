@@ -1,44 +1,45 @@
-import java.util.*;
-
 class Solution {
     public List<List<Integer>> fourSum(int[] nums, int target) {
-        List<List<Integer>> res = new ArrayList<>();
         int n = nums.length;
-        if (n < 4) return res;
-
         Arrays.sort(nums);
+        List<List<Integer>> result = new ArrayList<>();
 
-        for (int a = 0; a < n - 3; a++) {
-            if (a > 0 && nums[a] == nums[a - 1]) continue; // skip duplicate a
+        for(int i=0;i<n-3;i++){
+            if(i>0 && nums[i] == nums[i-1]) continue;
+            
+            for(int j=i+1;j<n-2;j++){
+                
+                if(j>i+1 && nums[j] == nums[j-1]) continue;
+                int k = j+1;
+                int N = n-1;
 
-            for (int b = a + 1; b < n - 2; b++) {
-                if (b > a + 1 && nums[b] == nums[b - 1]) continue; // skip duplicate b
+                while(k < N){
+                    long sum =(long) nums[i] + nums[j] + nums[k] + nums[N] ;
 
-                int c = b + 1;
-                int d = n - 1;
+                    if(sum == (long) target) {
+                        List<Integer> list = new ArrayList<>(List.of(nums[i], 
+                            nums[j], nums[k], nums[N]));
 
-                while (c < d) {
-                    long sum = (long) nums[a] + nums[b] + nums[c] + nums[d]; 
-                    if (sum == target) {
-                        res.add(Arrays.asList(nums[a], nums[b], nums[c], nums[d]));
-                        
-                        // Skip duplicate c
-                        while (c < d && nums[c] == nums[c + 1]) c++;
-                        // Skip duplicate d
-                        while (c < d && nums[d] == nums[d - 1]) d--;
+                        result.add(list);
 
-                        c++;
-                        d--;
-                    } 
-                    else if (sum < target) {
-                        c++;
-                    } 
-                    else {
-                        d--;
+                        while(k < N && nums[k] == nums[k+1]) k++;
+                        while(k < N && nums[N-1] == nums[N]) N--;
+                        k++;
+                        N--;
                     }
+                    else if(sum < (long)target) k++;
+                    else N--;
                 }
             }
         }
-        return res;
+
+        return result;
     }
 }
+/*  
+     i
+     0   1  2  3  4  5
+    -2, -1, 0, 0, 1, 2
+         j  k        N 
+     
+ */
