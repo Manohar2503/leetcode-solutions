@@ -373,6 +373,7 @@ If you find this repository useful:
 | [2369-check-if-there-is-a-valid-partition-for-the-array](https://github.com/Manohar2503/leetcode-solutions/tree/master/2369-check-if-there-is-a-valid-partition-for-the-array) |
 | [2435-paths-in-matrix-whose-sum-is-divisible-by-k](https://github.com/Manohar2503/leetcode-solutions/tree/master/2435-paths-in-matrix-whose-sum-is-divisible-by-k) |
 | [2518-number-of-great-partitions](https://github.com/Manohar2503/leetcode-solutions/tree/master/2518-number-of-great-partitions) |
+| [2563-count-the-number-of-fair-pairs](https://github.com/Manohar2503/leetcode-solutions/tree/master/2563-count-the-number-of-fair-pairs) |
 | [2707-extra-characters-in-a-string](https://github.com/Manohar2503/leetcode-solutions/tree/master/2707-extra-characters-in-a-string) |
 | [2913-subarrays-distinct-element-sum-of-squares-i](https://github.com/Manohar2503/leetcode-solutions/tree/master/2913-subarrays-distinct-element-sum-of-squares-i) |
 | [3286-find-a-safe-walk-through-a-grid](https://github.com/Manohar2503/leetcode-solutions/tree/master/3286-find-a-safe-walk-through-a-grid) |
@@ -502,6 +503,7 @@ If you find this repository useful:
 | [2008-maximum-earnings-from-taxi](https://github.com/Manohar2503/leetcode-solutions/tree/master/2008-maximum-earnings-from-taxi) |
 | [2070-most-beautiful-item-for-each-query](https://github.com/Manohar2503/leetcode-solutions/tree/master/2070-most-beautiful-item-for-each-query) |
 | [2271-maximum-white-tiles-covered-by-a-carpet](https://github.com/Manohar2503/leetcode-solutions/tree/master/2271-maximum-white-tiles-covered-by-a-carpet) |
+| [2563-count-the-number-of-fair-pairs](https://github.com/Manohar2503/leetcode-solutions/tree/master/2563-count-the-number-of-fair-pairs) |
 ## Counting
 |  |
 | ------- |
@@ -573,6 +575,7 @@ If you find this repository useful:
 | [1574-shortest-subarray-to-be-removed-to-make-array-sorted](https://github.com/Manohar2503/leetcode-solutions/tree/master/1574-shortest-subarray-to-be-removed-to-make-array-sorted) |
 | [1721-swapping-nodes-in-a-linked-list](https://github.com/Manohar2503/leetcode-solutions/tree/master/1721-swapping-nodes-in-a-linked-list) |
 | [2095-delete-the-middle-node-of-a-linked-list](https://github.com/Manohar2503/leetcode-solutions/tree/master/2095-delete-the-middle-node-of-a-linked-list) |
+| [2563-count-the-number-of-fair-pairs](https://github.com/Manohar2503/leetcode-solutions/tree/master/2563-count-the-number-of-fair-pairs) |
 ## Depth-First Search
 |  |
 | ------- |
@@ -1080,6 +1083,7 @@ If you find this repository useful:
 | [2070-most-beautiful-item-for-each-query](https://github.com/Manohar2503/leetcode-solutions/tree/master/2070-most-beautiful-item-for-each-query) |
 | [2187-minimum-time-to-complete-trips](https://github.com/Manohar2503/leetcode-solutions/tree/master/2187-minimum-time-to-complete-trips) |
 | [2271-maximum-white-tiles-covered-by-a-carpet](https://github.com/Manohar2503/leetcode-solutions/tree/master/2271-maximum-white-tiles-covered-by-a-carpet) |
+| [2563-count-the-number-of-fair-pairs](https://github.com/Manohar2503/leetcode-solutions/tree/master/2563-count-the-number-of-fair-pairs) |
 ## Dynamic Programming
 |  |
 | ------- |
